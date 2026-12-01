@@ -8,9 +8,9 @@ In this lesson, we will primarily talk about two consensus algorithms which are 
 
 ![Lesson 8 slide 2: 1. Introduction](slides/lesson-08/page-02.png)
 
-For Paxos, we will base the discussion on the following paper: Paxos Made Simple by Leslie Lamport. And this is not the original Paxos paper, but rather a simplified later presentation of this work.
+For Paxos, we will base the discussion on the following paper: "Paxos Made Simple" by Leslie Lamport. And this is not the original Paxos paper, but rather a simplified later presentation of this work.
 
-For Raft, we will base the presentation on the paper in search of an understandable consensus algorithm presented at USENIX ATC in 2014. There is an extended version of this work which has some proofs, and that's available on the project Github page.
+For Raft, we will base the presentation on the paper "In Search of an Understandable Consensus Algorithm" presented at USENIX ATC in 2014. There is an extended version of this work which has some proofs, and that's available on the project Github page.
 
 We will also briefly mention some concrete implementations of consensus-based services, which are based on these algorithms, though they don't necessarily follow them exactly per the original specification.
 
@@ -56,11 +56,11 @@ The paper describes the consensus problem that can occur on Paxos, presents the 
 
 ![Lesson 8 slide 11: 4. Paxos History](slides/lesson-08/page-11.png)
 
-Despite the fact that Paxos was demonstrated to be practical, it was a proven consensus algorithm, and it was practically implemented and deployed in operation, for many readers, its original description was also very unapproachable. This led Leslie Lamport to write a new paper on Paxos in 2001, appropriately titled Paxos made simple. And this is the paper that will serve as the basis for the description of the Paxos algorithm that we'll use in this class. So no, we will not be talking about Greek parliamentarians, but I do encourage you to take a look at the original paper, and I'm curious to hear your opinion on it.
+Despite the fact that Paxos was demonstrated to be practical, it was a proven consensus algorithm, and it was practically implemented and deployed in operation, for many readers, its original description was also very unapproachable. This led Leslie Lamport to write a new paper on Paxos in 2001, appropriately titled "Paxos Made Simple". And this is the paper that will serve as the basis for the description of the Paxos algorithm that we'll use in this class. So no, we will not be talking about Greek parliamentarians, but I do encourage you to take a look at the original paper, and I'm curious to hear your opinion on it.
 
 ## 5. Paxos Made Simple
 
-So let's now talk more about Paxos made simple.
+So let's now talk more about "Paxos Made Simple".
 
 ![Lesson 8 slide 13: 5. Paxos Made Simple](slides/lesson-08/page-13.png)
 
@@ -192,13 +192,13 @@ Paxos allows the system to agree on a single value. In practice, program executi
 
 In Multi-Paxos, each simple single-decree Paxos would be used for agreeing on individual value. For example, this value can correspond to the ID of the node which has a lock. This is a real example of Paxos used based on a service that's used by Google called Chubby.
 
-In practice, nodes need to agree on the order and values of a sequence of operation. For instance, it's not just one lock holder we care for, but we want to guarantee that the information about the sequence of lock holder updates is consistently seen or learned by all of the clients in the system. And to do this, Paxos becomes what's referred to as Multi-Paxos, or multi-decree Paxos. This is actually not an afterthought or a later extension of the protocol. This was part of the original part-time parliament paper too.
+In practice, nodes need to agree on the order and values of a sequence of operation. For instance, it's not just one lock holder we care for, but we want to guarantee that the information about the sequence of lock holder updates is consistently seen or learned by all of the clients in the system. And to do this, Paxos becomes what's referred to as Multi-Paxos, or multi-decree Paxos. This is actually not an afterthought or a later extension of the protocol. This was part of the original "Part-Time Parliament" paper too.
 
 ![Lesson 8 slide 35: 12. Multi-Paxos](slides/lesson-08/page-35.png)
 
 Clearly, running multiple Paxos exchanges for different proposals makes everything more complicated. There are many more messages that are in flight. To optimize this, there are a number of common techniques. One of the common techniques is to separate the stages of the execution where only one proposer is allowed to submit winning proposals. That proposer becomes a leader. Having a leader makes sense only with respect to the current active group of participants in the protocol. If more nodes join, or nodes fail, it may be necessary to elect a new leader. When a leader is elected, it's as if a node becomes in charge of the current view of the system and its currently active nodes.
 
-Once a leader is elected, all values in that view get accepted and learned per Paxos as before, in the order in which the leader proposes them. It's important to ensure that nodes can detect when a leader and a view need to change. This protocol is very similar to another famous consensus protocol known as Viewstamped Replication, or VR. Viewstamped Replication was originally presented as an idea only, by Oki and Liskov in their paper Viewstamped Replication, and later, it was revised in Viewstamped Replication revisited.
+Once a leader is elected, all values in that view get accepted and learned per Paxos as before, in the order in which the leader proposes them. It's important to ensure that nodes can detect when a leader and a view need to change. This protocol is very similar to another famous consensus protocol known as Viewstamped Replication, or VR. Viewstamped Replication was originally presented as an idea only, by Oki and Liskov in their paper "Viewstamped Replication", and later, it was revised in "Viewstamped Replication Revisited".
 
 ## 13. Paxos in Practice
 
@@ -206,13 +206,13 @@ Paxos has been around for quite some time, and there are a number of implementat
 
 ![Lesson 8 slide 37: 13. Paxos in Practice](slides/lesson-08/page-37.png)
 
-The first known implementation, according to Leslie Lamport himself, is the one that's used at DEC Systems Research in the 90s. This effort is what in part motivated Leslie Lamport to resurrect the old project, the old rejected part-time parliament paper, and to finally have it published.
+The first known implementation, according to Leslie Lamport himself, is the one that's used at DEC Systems Research in the 90s. This effort is what in part motivated Leslie Lamport to resurrect the old project, the old rejected "Part-Time Parliament" paper, and to finally have it published.
 
 More recently, Paxos has been incorporated, in some cases with some modifications to the specification, in a number of real systems. More famous are the Google Chubby service that we mentioned already in the lock example, and also a similar system that was originally developed and open sourced by Yahoo called Zookeeper. It implements a variant of the Paxos protocol. These systems are used in practice by data center scale applications to deal with lock management, synchronization, so clearly scenarios where consensus is critical.
 
 ![Lesson 8 slide 38: 13. Paxos in Practice](slides/lesson-08/page-38.png)
 
-There are a number of other implementations of Paxos, and I'm including here a timeline illustration of some of them published in a blog by the author of one of the more recent research papers Paxos made moderately complex, Deniz Altınbüken her name. She was a PhD student at Cornell and is now at Google. The blog is published at the site Paxos.systems.
+There are a number of other implementations of Paxos, and I'm including here a timeline illustration of some of them published in a blog by the author of one of the more recent research papers "Paxos Made Moderately Complex", Deniz Altınbüken her name. She was a PhD student at Cornell and is now at Google. The blog is published at the site Paxos.systems.
 
 A number of other papers have been published incorporating other improvements, revisions, clarifications, optimizations, to some elements of Paxos.
 

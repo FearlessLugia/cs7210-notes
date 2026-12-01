@@ -12,7 +12,7 @@ And to keep the discussion concrete, we will talk about consistency in the conte
 
 In the previous lesson, we talked about distributed transactions, and how Google Spanner, by relying on GPS and atomic clocks to implement true time, achieves linearizability and external strong consistency for its transactions. In practice however, distributed applications operate across very diverse infrastructure, and the availability of such clocks cannot be always assumed. So for the many such scenarios, it is still important to provide correctness for how the state of the distributed application is accessed and updated. And for this, we need to ensure it is consistent.
 
-So in this lesson, we will talk about consistency. We will ground our discussion in the context of globally distributed data stores, represented as key value stores, and we will illustrate these by describing Facebook's memcache architecture. And then we will talk about several consistency models. And for this, we will rely on the paper COPS don't settle for eventual consistency, which describes some of the issues with several consistency models, and proposes a new model called Causal+ consistency.
+So in this lesson, we will talk about consistency. We will ground our discussion in the context of globally distributed data stores, represented as key value stores, and we will illustrate these by describing Facebook's memcache architecture. And then we will talk about several consistency models. And for this, we will rely on the paper COPS "Don't Settle for Eventual Consistency", which describes some of the issues with several consistency models, and proposes a new model called Causal+ consistency.
 
 ## 2. Why is Consistency Important and Hard?
 
@@ -20,7 +20,7 @@ We gave already an example of what can go wrong in scenarios where we don't have
 
 ![Lesson 10 slide 4: 2. Why is Consistency Important and Hard?](slides/lesson-10/page-04.png)
 
-Here is another illustrative example from a paper called potential dangers of causal consistency, by Peter Baileys and others.
+Here is another illustrative example from a paper called "Potential Dangers of Causal Consistency", by Peter Baileys and others.
 
 So we have three distributed participants: Bob, Alice, and Carol. And they share some message board. Let's say Bob first announces Sally's sick, and then immediately afterwards, he says Sally's well. Alice sees both updates, and says great news. Carol, on the other hand, only sees Bob's first update, and then Alice's update, so she's majorly confused.
 
@@ -44,7 +44,7 @@ Other models have been defined as well. And if we look at all of them, we can so
 
 ![Lesson 10 slide 6: 2. Why is Consistency Important and Hard?](slides/lesson-10/page-06.png)
 
-There has even been some work on quantitatively analyzing the trade-off between the two using the number of updates that may be delayed and not yet visible at a node, and then also the number of out of order updates that might be visible in the system but cannot yet be committed. If you would like to read more on this topic, i recommend a paper called cost and limits availability for replicated services which was published long time ago at SOSP in 2001.
+There has even been some work on quantitatively analyzing the trade-off between the two using the number of updates that may be delayed and not yet visible at a node, and then also the number of out of order updates that might be visible in the system but cannot yet be committed. If you would like to read more on this topic, i recommend a paper called "Cost and Limits Availability for Replicated Services" which was published long time ago at SOSP in 2001.
 
 ## 3. Key-Value Store
 
@@ -172,7 +172,7 @@ We looked at couple of examples which all led to some undesirable scenarios of h
 
 ![Lesson 10 slide 24: 7. Causal+ Consistency](slides/lesson-10/page-24.png)
 
-For instance, for causal consistency, the system observes the data accesses in order to determine causality. But when updating the friends list and the post things about the job, these access different servers, and therefore, they appear as if there are concurrent operations. So it's hard for the system to tell on its own what is it supposed to do? How is it supposed to order these operations? To address this, Wyatt Lloyd, who is now at Princeton, and his scholars, who were really co-advisors at the time, introduced a new model called Causal+, and they presented it in a paper called don't settle for eventual scalable causal consistency for wide area storage with COPS. They presented it at the SOSP conference in 2011. COPS targets a system, such as the system we described in the memcache discussion. Here in one data center, there is key-value-based object store. And here, the individual servers, they are denoted with these blue circles. Each of them hosts a portion of the key space, a shard, just like in the memcached case. The data store is geographically distributed to other locations also. So when a client interacts with this local object store, any of its updates need to be replicated to all of the other locations.
+For instance, for causal consistency, the system observes the data accesses in order to determine causality. But when updating the friends list and the post things about the job, these access different servers, and therefore, they appear as if there are concurrent operations. So it's hard for the system to tell on its own what is it supposed to do? How is it supposed to order these operations? To address this, Wyatt Lloyd, who is now at Princeton, and his scholars, who were really co-advisors at the time, introduced a new model called Causal+, and they presented it in a paper called "Don't Settle for Eventual Scalable Causal Consistency for Wide Area Storage with COPS". They presented it at the SOSP conference in 2011. COPS targets a system, such as the system we described in the memcache discussion. Here in one data center, there is key-value-based object store. And here, the individual servers, they are denoted with these blue circles. Each of them hosts a portion of the key space, a shard, just like in the memcached case. The data store is geographically distributed to other locations also. So when a client interacts with this local object store, any of its updates need to be replicated to all of the other locations.
 
 ### 7.1. Dependency Tracking in COPS
 
