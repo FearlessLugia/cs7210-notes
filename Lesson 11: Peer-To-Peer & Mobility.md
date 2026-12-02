@@ -8,7 +8,9 @@ In this lesson, we will talk about some aspects of the communication services fo
 
 ![Lesson 11 slide 2: 1. Introduction](slides/lesson-11/page-02.png)
 
-In the previous lessons, we talked a lot about the communication among different nodes in the distributed system. In this lesson, we will talk about some aspects of the messaging layer on top of which distributed systems are built. Particularly, we will focus on two aspects: peer-to-peer communication, which is common in highly distributed and decentralized systems. For this, we will describe in more detail the Chord peer-to-peer system. And then we will also talk about hierarchical solutions for building communication overlay networks, for which we will describe how they can be used to address mobility in distributed systems, meaning situations where the participants move and it becomes important to understand where to send messages so they can quickly reach the destination even if the destination node or the user or client has moved.
+In the previous lessons, we talked a lot about the communication among different nodes in the distributed system. In this lesson, we will talk about some aspects of the messaging layer on top of which distributed systems are built. Particularly, we will focus on two aspects: peer-to-peer communication, which is common in highly distributed and decentralized systems. For this, we will describe in more detail the Chord peer-to-peer system.
+
+And then we will also talk about hierarchical solutions for building communication overlay networks, for which we will describe how they can be used to address mobility in distributed systems, meaning situations where the participants move and it becomes important to understand where to send messages so they can quickly reach the destination even if the destination node or the user or client has moved.
 
 ## 2. Communication Support Assumed So Far
 
@@ -18,17 +20,19 @@ Let's first look at the assumptions we made so far about the communication suppo
 
 We talked about scenarios where a process, an entity in the distributed system running on one node, communicates explicitly with another process running on another node. Even in the situations we presented for replication or consensus, where ultimately the same information was exchanged among multiple nodes, we still described how this is achieved by multiple such point-to-point message exchanges.
 
-At the application level, or even at the level of the distributed services, when we describe where a message should be sent, we do that with some application level identifiers. These identifiers specify, for instance, the primary node of a replication cluster, where they specify the node which stores a portion, a chart of the object, that corresponds to a certain key range. Basically, at these upper layers, there is some namespace that is used to specify the various endpoints in the system.
+At the application level, or even at the level of the distributed services, when we describe where a message should be sent, we do that with some application level identifiers. These identifiers specify, for instance, the primary node of a replication cluster, where they specify the node which stores a portion, a shard of the object, that corresponds to a certain key range. Basically, at these upper layers, there is some namespace that is used to specify the various endpoints in the system.
 
 The same namespace needs to get mapped to the namespace that is used at the network level to identify who the messages should be sent to. The network level namespace, at this level, the identifiers are the addresses of the nodes. This can be IP addresses, or it can also be link level addresses if the system is intended to operate only in a cluster in a data center with a local area network.
 
 ![Lesson 11 slide 5: 2. Communication Support Assumed So Far](slides/lesson-11/page-05.png)
 
-We can imagine that there is some intermediate state that is used to support this remapping. We can think of this as an overlay network. We describe at the upper level what are the endpoints we want to communicate with in the context of the overlay network, and this layer maps these to the exact network level addresses and paths that need to be traversed by the packets. As part of the control plane of the distributed service, when different processes are created and launched, the network address, say the IP address, will be recorded, and then the information about all the mappings can be distributed to all the nodes. We would need to be able to assume that this can be done each time anything changes in the system.
+We can imagine that there is some intermediate state that is used to support this remapping. We can think of this as an overlay network. We describe at the upper level what are the endpoints we want to communicate with in the context of the overlay network, and this layer maps these to the exact network level addresses and paths that need to be traversed by the packets.
 
-![Lesson 11 slide 6: 2. Communication Support Assumed So Far](slides/lesson-11/page-06.png)
+As part of the control plane of the distributed service, when different processes are created and launched, the network address, say the IP address, will be recorded, and then the information about all the mappings can be distributed to all the nodes. We would need to be able to assume that this can be done each time anything changes in the system.
 
 Now, note, we have to bring in this assumption about there being changes in the system forward. A system which is designed with an assumption that nothing changes will not be very useful. It will not be very general. At the very least, failures are a common thing in distributed systems, so we have to make sure that the design makes it possible to deal with failures, and therefore, to deal with some changes. A system which allows for these mappings to change can also be more easily reconfigured, for instance, if we need to scale it to a larger number of nodes, if there is an increase in the load in the system, or if we have to reconfigure it in some other ways if something about the workload dynamically changes over time.
+
+![Lesson 11 slide 6: 2. Communication Support Assumed So Far](slides/lesson-11/page-06.png)
 
 As long as we have a way to make the correct network address available, we can make it possible for the messages to be sent to the correct node in the distributed system. But there are few more things that we care for. First, we need to make sure that the correct address can be determined quickly even when things change. As I said, it may not be realistic to assume that it can be quickly distributed to all the nodes which will want to communicate with a given node. And this is because the system is simply too large. Or basically, we need a solution that can be scalable and can be used with large systems.
 
@@ -40,11 +44,11 @@ In short, we need some mechanism that will allow us to maintain this state and t
 
 ## 3. Interconnect Support
 
-Let's say a few words about the interconnect network.
+Let's say a few words about the interconnect network. This is the network device hardware and drivers that are used by the communication services.
 
 ![Lesson 11 slide 8: 3. Interconnect Support](slides/lesson-11/page-08.png)
 
-This is the network device hardware and drivers that are used by the communication services. We will not go into this in much detail, but for completeness, let me say that the network itself may provide capabilities to do much more than just send messages from source to destination.
+We will not go into this in much detail, but for completeness, let me say that the network itself may provide capabilities to do much more than just send messages from source to destination.
 
 At the most basic level, it typically is realistic to assume that there is support for broadcast, or for sending a message from a one node to all the nodes in a group of nodes, or in the network, or multicast, from one to some of the node in the system. This is supported as a combination of the network interface card, the driver, and also the protocol stack. At the very least, this can include some capabilities for the network interface card to recognize that a packet is addressed as a broadcast packet or as a multicast packet, and then the node belongs in that multicast group. And this capability would be a combination of something that's in the protocol, in the devices, and also in the switches in the network.
 
@@ -66,13 +70,13 @@ Let's now take a completely opposite view of a distributed system where we canno
 
 ![Lesson 11 slide 11: 4. Peer to Peer Systems](slides/lesson-11/page-11.png)
 
-For us to rely on some advanced capabilities of the interconnect, we need to make assumptions that all nodes in the distributed system have been outfitted with the same infrastructure. More importantly, these kinds of high-end capabilities are available for interconnects for building tightly coupled data center clusters, data center systems. Looking more broadly across the wide area internet network, the only assumption we can safely make is really the presence of IP, of the internet protocol.
+For us to rely on some advanced capabilities of the interconnect, we need to make assumptions that all nodes in the distributed system have been outfitted with the same infrastructure. More importantly, these kinds of high-end capabilities are available for interconnects for building tightly coupled data center clusters, data center systems.
 
-So here, the question of how to manage the mapping of application level identifiers to network level identifiers, or IP addresses, is still open. This is particularly tricky when the wide area application needs to run across nodes that do not even belong to the same organization and are not managed by the same administrator, like say, what we could assume with the Facebook or Google distributed data centers.
-
-![Lesson 11 slide 12: 4. Peer to Peer Systems](slides/lesson-11/page-12.png)
+Looking more broadly across the wide area internet network, the only assumption we can safely make is really the presence of IP, of the internet protocol. So here, the question of how to manage the mapping of application level identifiers to network level identifiers, or IP addresses, is still open.
 
 ![Lesson 11 slide 13: 4. Peer to Peer Systems](slides/lesson-11/page-13.png)
+
+This is particularly tricky when the wide area application needs to run across nodes that do not even belong to the same organization and are not managed by the same administrator, like say, what we could assume with the Facebook or Google distributed data centers.
 
 One important class of such applications is represented by peer-to-peer systems. There are many popular examples of peer-to-peer systems, particularly for sharing of content, music, videos. As the name suggests, all nodes in such a system are peers, meaning no one node is more important than another, and that they collaborate or cooperate and help each other as real peers would always do. One characteristic of such systems is that the only thing that they assume about the network is that they can use IP addresses to communicate among nodes. There is no other assumption about other protocols, and no other assumption about the scale of the network, or about some particular structure or topology of the network. I highlight this, because what we'll say about peer-to-peer systems can also be applied in a data center, or in applications and services used in the same organization in large-scale distributed systems.
 
@@ -94,9 +98,9 @@ Another approach is to completely eliminate reliance on any centralized authorit
 
 Finally, a more popular approach is to use a distributed hash table algorithm, or a DHT. This kind of approach allows for a decentralized index, where many nodes can be involved in providing information about how the data or the service is distributed among the many peers. And the structure of the DHT such that it makes some guarantees about how many lookups it will take to find the information about the right peer, at least probabilistically, kind of in the best case, or at the average, or in most of the cases.
 
-Chord is one popular example of a DHT based peer-to-peer system. Chord, along with several other systems, like pastry and tapestry, were developed around the same time in the early 2000s from different academic groups. And this was around the time when peer-to-peer systems were gaining in popularity. We will use the original Chord paper to describe how DHTs are used in more detail.
+Chord is one popular example of a DHT based peer-to-peer system. Chord, along with several other systems, like Pastry and Tapestry, were developed around the same time in the early 2000s from different academic groups. And this was around the time when peer-to-peer systems were gaining in popularity. We will use the original Chord paper to describe how DHTs are used in more detail.
 
-Another example of a DHT-based peer-to-peer system is Kademlia, which is quite popular today. Kademlia is used as part of the Ethereum blockchain system. And as i mentioned, if you recall, the concepts that we'll discuss in the context of peer-to-peer systems are also relevant in general for distributed systems even when thinking about data centers and data center services and applications. DHTs in particular are a common building block. For instance, the Amazon DynamoDB uses DHTs, and you may remember it because it was one of the papers that's covered in 60 to 10. We also mentioned DHTs as a way to route requests to the appropriate chart in a key value store in some of the previous lessons.
+Another example of a DHT-based peer-to-peer system is Kademlia, which is quite popular today. Kademlia is used as part of the Ethereum blockchain system. And as I mentioned, if you recall, the concepts that we'll discuss in the context of peer-to-peer systems are also relevant in general for distributed systems even when thinking about data centers and data center services and applications. DHTs in particular are a common building block. For instance, the Amazon DynamoDB uses DHTs, and you may remember it because it was one of the papers that's covered in 6210. We also mentioned DHTs as a way to route requests to the appropriate chart in a key value store in some of the previous lessons.
 
 ## 6. Distributed Hash Table (DHT)
 
@@ -150,13 +154,13 @@ The combination of all of these elements make it possible to speed up lookup, bu
 
 ## 8. Hierarchical Systems
 
-Peer-to-peer systems allow communications to scale to large number of nodes without imposing any structure on the communication paths among the nodes.
+Peer-to-peer systems allow communications to scale to large number of nodes without imposing any structure on the communication paths among the nodes. Another way to achieve scalability in the communication layer is to rely on hierarchical system designs.
 
 ![Lesson 11 slide 28: 8. Hierarchical Systems](slides/lesson-11/page-28.png)
 
-Another way to achieve scalability in the communication layer is to rely on hierarchical system designs. So let's contrast these design options in a little more detail.
+So let's contrast these design options in a little more detail. The Chord system is one design point using which we can organize and maintain the state that is needed to find a data item or a node that can provide a given service. The centralized approach, or the gossip-based approaches that we mentioned earlier, they present another design point.
 
-The Chord system is one design point using which we can organize and maintain the state that is needed to find a data item or a node that can provide a given service. The centralized approach, or the gossip-based approaches that we mentioned earlier, they present another design point. To determine which design makes sense, one should recognize that the choice of the design has some implications on the actual cost of the communication since it has some implication on the number of messages that are involved in finding a node, in performing a lookup, the number of messages that are involved in performing an update, and so forth. So the design choice will also have some implications on the overheads that are associated with the system. So the cost that's associated with maintaining all the necessary state, of updating the state when there are nodes that are failing, or joining the system, or moving perhaps, and so forth.
+To determine which design makes sense, one should recognize that the choice of the design has some implications on the actual cost of the communication since it has some implication on the number of messages that are involved in finding a node, in performing a lookup, the number of messages that are involved in performing an update, and so forth. So the design choice will also have some implications on the overheads that are associated with the system. So the cost that's associated with maintaining all the necessary state, of updating the state when there are nodes that are failing, or joining the system, or moving perhaps, and so forth.
 
 To make a decision, one should consider basically a number of aspects of the system. What is the cost of the point-to-point communication? How common are changes in the system? How common are failures? Are the nodes of the system homogeneous? What is their number? What are the common communication patterns that are required by the workload? And so forth.
 
@@ -166,11 +170,9 @@ And also, hierarchical designs make sense in mobile networks. And for this, we w
 
 ## 9. Heterogeneous Systems:A Mobile Network Example
 
-In short, when the systems are heterogeneous and include different types of elements of the system, different types of connections, this needs to be factored into the design of the various algorithms that are used in the system.
+In short, when the systems are heterogeneous and include different types of elements of the system, different types of connections, this needs to be factored into the design of the various algorithms that are used in the system. And we'll take a look at this by using mobile networks as an example.
 
 ![Lesson 11 slide 30: 9. Heterogeneous Systems:A Mobile Network Example](slides/lesson-11/page-30.png)
-
-And we'll take a look at this by using mobile networks as an example.
 
 In a mobile network, there are two types of nodes. There are these static base station nodes. In the reference paper, they're referred to as mobile support stations. These are interconnected via some high speed wired network, and there is a sort of stable source of power here, so power energy usage is not that much of a concern here. Power availability rather, is not that much of a concern.
 
@@ -182,13 +184,15 @@ There may be also other fixed hosts that that exist in the system, and that are 
 
 In order to achieve this goal of finding a mobile host anywhere in the system when we want to send a message, what we really need to satisfy is to provide for fast lookup. So this lookup operation will return the current address of the target mobile host, and will determine how to write messages to that target. It is also necessary for us to be able to do this, to achieve this lookup, while at the same time maintaining overheads that are relatively low given the communication cost.
 
-Also, particularly because we care for the battery life or the energy usage on the mobile device itself, we're particularly concerned with making sure that the overheads are low from the perspective of the mobile hosts, that not a lot of compute is required, not a lot of access to state that's maintained on mobile hosts is required, and so forth. So because in this system we have different types of nodes, right, the mobile host versus the base station, the low power versus the much more powerful, mobile versus static, now it is obvious that we're going to have different concerns on what happens for a given algorithm given the type of node that we are considering. So this kind of heterogeneity among the nodes likely will need to be captured in some type of heterogeneity of the algorithm, meaning that it is not going to involve identical set of steps regardless of the type of node. So let's look at how different algorithms can be adapted to this kind of heterogeneity, and specifically, what are the algorithms that are described in this paper and designing algorithms for mobile networks.
+Also, particularly because we care for the battery life or the energy usage on the mobile device itself, we're particularly concerned with making sure that the overheads are low from the perspective of the mobile hosts, that not a lot of compute is required, not a lot of access to state that's maintained on mobile hosts is required, and so forth. So because in this system we have different types of nodes, right, the mobile host versus the base station, the low power versus the much more powerful, mobile versus static, now it is obvious that we're going to have different concerns on what happens for a given algorithm given the type of node that we are considering. So this kind of heterogeneity among the nodes likely will need to be captured in some type of heterogeneity of the algorithm, meaning that it is not going to involve identical set of steps regardless of the type of node.
 
 ## 10. Alternative Algorithms
 
-The need to deal with mobility also introduces some design decisions with respect to the algorithms that we use to update the state in the network overlay.
+So let's look at how different algorithms can be adapted to this kind of heterogeneity, and specifically, what are the algorithms that are described in this paper and designing algorithms for mobile networks.
 
 ![Lesson 11 slide 33: 10. Alternative Algorithms](slides/lesson-11/page-33.png)
+
+The need to deal with mobility also introduces some design decisions with respect to the algorithms that we use to update the state in the network overlay.
 
 The paper describes several algorithms for some of the basic operations, for lookup or search, they refer to it in the paper, for insert, for making a change in the network by adding or removing a node. And these algorithms are compared with respect to the cost that's associated to perform an operation, or to search for a node. And this cost is reflected primarily, in the context of the paper, it's reflected in the time that's required for the operation. And they measure time not in some concrete time units, but they measure time in the amount of time that's required to traverse a connection between different points in the network. So they kind of express the time, the complexity of these operations, with respect to the number of wireless or number of wired connections that have to be traversed. And all of the analysis consider that the cost of communicating via a wireless link is much higher than the cost of a wired connection, so that this takes much longer to perform than a wired network. And that's in generally true today. So this can be on the upwards of tens of milliseconds, where this is, you know, very realistic that this would be in just a few small number of single-digit milliseconds. This would be a fiber network. And then also, the analysis expresses these costs with respect to the number of nodes that are involved, the number of operations, or the amount of state that needs to be maintained. And here, we're going to assume that the number of mobile hosts is much larger than the number of stationary hosts. And this isn't generally true. We have way more smartphones compared to base stations.
 
