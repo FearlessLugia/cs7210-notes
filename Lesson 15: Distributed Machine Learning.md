@@ -66,7 +66,7 @@ The key idea in that work is to decouple the synchronization of the model within
 
 ![Lesson 15 slide 14: 5. Leverage Approximation](slides/lesson-15/page-14.png)
 
-The reason why this makes sense to consider is because machine learning is already precise approximate. We always think about the model error rate, convergence, etc. This is not a problem space that really has to have precisely exact values for the application to be able to function correctly. Gaia leverages this ability to perform approximate computing to relax the consistency requirements of the system.
+The reason why this makes sense to consider is because machine learning is already imprecise, approximate. We always think about the model error rate, convergence, etc. This is not a problem space that really has to have precisely exact values for the application to be able to function correctly. Gaia leverages this ability to perform approximate computing to relax the consistency requirements of the system.
 
 ![Lesson 15 slide 15: 5. Leverage Approximation](slides/lesson-15/page-15.png)
 
