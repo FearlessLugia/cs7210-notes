@@ -4,13 +4,11 @@ Source: [Lesson 16 — Video](https://www.youtube.com/watch?v=Jm-bP8UVKEA)
 
 ## 1. Introduction
 
-In the earlier lessons, we talked about consensus, and gave several examples of consensus algorithms.
+In the earlier lessons, we talked about consensus, and gave several examples of consensus algorithms. One thing all of those examples had in common was the assumption that all nodes behave properly, and that the only way that they can fail is if a node fail stops, or if the network introduces excessive delays or is partitioned.
 
 ![Lesson 16 slide 2: 1. Introduction](slides/lesson-16/page-02.png)
 
-One thing all of those examples had in common was the assumption that all nodes behave properly, and that the only way that they can fail is if a node fail stops, or if the network introduces excessive delays or is partitioned.
-
-While we cover more general security topics in other courses, in this lesson, we will revisit the consensus problem, but in the context of more general modes of failures, called Byzantine failures. We will see what we mean by Byzantine failures, and why they add another layer of complexity to achieving consensus. We will look at a famous paper on practical Byzantine fault tolerance, pBFT, and we will briefly explain the relationship between classical approaches to consensus with Byzantine failures, such as PBFT, and popular blockchain technologies.
+While we cover more general security topics in other courses, in this lesson, we will revisit the consensus problem, but in the context of more general modes of failures, called Byzantine failures. We will see what we mean by Byzantine failures, and why they add another layer of complexity to achieving consensus. We will look at a famous paper on practical Byzantine fault tolerance, pBFT, and we will briefly explain the relationship between classical approaches to consensus with Byzantine failures, such as pBFT, and popular blockchain technologies.
 
 ## 2. Byzantine Failure and Byzantine Generals
 
@@ -52,11 +50,11 @@ As a reminder, FLP will still hold. So with these ideas, the protocol can guaran
 
 ## 4. Practical Byzantine Fault Tolerance: pBFT
 
-All of these ideas come together in PBFT, an algorithm for practically achieving Byzantine fault tolerance.
+All of these ideas come together in pBFT, an algorithm for practically achieving Byzantine fault tolerance.
 
 ![Lesson 16 slide 11: 4. Practical Byzantine Fault Tolerance: pBFT](slides/lesson-16/page-11.png)
 
-The PBFT algorithm was proposed by Miguel Castro and Barbara Liskov from MIT, and was presented at OSDI in 99. There were proposed algorithms to solve the Byzantine generals problem before, which also presented the proof for the necessary three of one nodes to tolerate at faults. But at the time that it appeared, pBFT, as the algorithm is known, was the first solution that could be used with high performance, capable of processing large number of operations per second.
+The pBFT algorithm was proposed by Miguel Castro and Barbara Liskov from MIT, and was presented at OSDI in 99. There were proposed algorithms to solve the Byzantine generals problem before, which also presented the proof for the necessary $3f+1$ nodes to tolerate $f$ faults. But at the time that it appeared, pBFT, as the algorithm is known, was the first solution that could be used with high performance, capable of processing large number of operations per second.
 
 ![Lesson 16 slide 12: 4. Practical Byzantine Fault Tolerance: pBFT](slides/lesson-16/page-12.png)
 
@@ -76,7 +74,7 @@ So going from this inequality, $n-f-f>f$, that gives us that $n>3f$, or rather, 
 
 ## 5. pBFT Algorithm
 
-Let's take a look in more detail at the PBFT algorithm.
+Let's take a look in more detail at the pBFT algorithm.
 
 ![Lesson 16 slide 15: 5. pBFT Algorithm](slides/lesson-16/page-15.png)
 
@@ -102,7 +100,7 @@ Once the prepared stage is complete, a replica enters the commit phase. It sends
 
 ![Lesson 16 slide 20: 5. pBFT Algorithm](slides/lesson-16/page-20.png)
 
-The paper includes additional detail on the behavior of the PBFT algorithm under special cases, such as when the log is full and it needs to be cleaned up, when there are problems with the primary and view changes triggered, or about the use of the timeouts to guarantee liveness. The paper also describes a number of performance optimizations, some of which particularly try to reduce the number of messages and the overlap in the processing of the messages that's impossible in the system. As an illustration, the paper also describes and evaluated a Byzantine fault tolerant distributed file service implemented with PBFT.
+The paper includes additional detail on the behavior of the pBFT algorithm under special cases, such as when the log is full and it needs to be cleaned up, when there are problems with the primary and view changes triggered, or about the use of the timeouts to guarantee liveness. The paper also describes a number of performance optimizations, some of which particularly try to reduce the number of messages and the overlap in the processing of the messages that's impossible in the system. As an illustration, the paper also describes and evaluated a Byzantine fault tolerant distributed file service implemented with pBFT.
 
 ## 6. Byzantine Consensus vs. Blockchain?
 
@@ -114,7 +112,7 @@ These days, we've seen a continuous growth in the blockchain space, in terms of 
 
 ![Lesson 16 slide 23: 6. Byzantine Consensus vs. Blockchain?](slides/lesson-16/page-23.png)
 
-An underlying technology enabling this space is that of a distributed ledger, much like the replicated logs that we needed to keep consistent with Paxos, or rather Multi-Paxos, and PBFT. Distributed ledger is a timestamped sequence of records that is replicated across distributed machines in a consistent, agreed-upon manner. Each node agrees precisely on the order and on the content of the ledger entries, just like with the logs, regardless of failures. In that sense, it encodes the execution of a series of updates or transactions, in their entire history.
+An underlying technology enabling this space is that of a distributed ledger, much like the replicated logs that we needed to keep consistent with Paxos, or rather Multi-Paxos, and pBFT. Distributed ledger is a timestamped sequence of records that is replicated across distributed machines in a consistent, agreed-upon manner. Each node agrees precisely on the order and on the content of the ledger entries, just like with the logs, regardless of failures. In that sense, it encodes the execution of a series of updates or transactions, in their entire history.
 
 Moreover, the ledger must be unique and unchanged, even if some participants in the system try to make changes, or to create an alternative view of the history. And it must achieve that without introducing some centralized clearinghouse for reaching agreements.
 
@@ -122,13 +120,13 @@ Moreover, the ledger must be unique and unchanged, even if some participants in 
 
 ![Lesson 16 slide 24: 6. Byzantine Consensus vs. Blockchain?](slides/lesson-16/page-24.png)
 
-So can we build a blockchain, such as the Bitcoin exchange, using PBFT? PBFT has some nice properties. Above all, it allows us to achieve consensus in a decentralized manner. And unlike Paxos alone, it is able to do it even when dealing with Byzantine failures, and with unreliable networks.
+So can we build a blockchain, such as the Bitcoin exchange, using pBFT? pBFT has some nice properties. Above all, it allows us to achieve consensus in a decentralized manner. And unlike Paxos alone, it is able to do it even when dealing with Byzantine failures, and with unreliable networks.
 
-However, one key requirement for PBFT is that there is a relationship between the number of faulty nodes in the system and the number of total nodes in the system. Considering the use of Bitcoin, for instance, these values cannot be known a priori. An attacker can create also many faulty instances of themselves. And even if there were a way to put a bound on $f$ and to determine $n$, the number of messages exchanged or required for PBFT are cubic with respect to number of participants, and that can be quite costly.
+However, one key requirement for pBFT is that there is a relationship between the number of faulty nodes in the system and the number of total nodes in the system. Considering the use of Bitcoin, for instance, these values cannot be known a priori. An attacker can create also many faulty instances of themselves. And even if there were a way to put a bound on $f$ and to determine $n$, the number of messages exchanged or required for pBFT are cubic with respect to number of participants, and that can be quite costly.
 
 ![Lesson 16 slide 25: 6. Byzantine Consensus vs. Blockchain?](slides/lesson-16/page-25.png)
 
-Instead, the technical elements that form the distributed ledger mechanisms combine ideas from Byzantine consensus, as in PBFT, but use few other important ideas.
+Instead, the technical elements that form the distributed ledger mechanisms combine ideas from Byzantine consensus, as in pBFT, but use a few other important ideas.
 
 First, only in principle, everyone can participate in the process. It takes a real effort to do so, in terms of computational power and energy required to add an entry to the chain. This is achieved by having the participants solve cryptographically challenging problems or puzzles, and then to present a proof of work. These are the minors in the blockchain ecosystem. Of course, what makes this difficult is they need to solve these puzzles within the shortest amount of time.
 
@@ -162,4 +160,4 @@ In summary, in this lesson, we talked about solutions that allow distributed sys
 
 ![Lesson 16 slide 30: 8. Summary](slides/lesson-16/page-30.png)
 
-We described what are Byzantine failures and introduce the Byzantine general problem. We described the PBFT algorithm for practical Byzantine fault tolerance for systems with less than a third faulty nodes. And we briefly made some connections between Byzantine fault tolerant work from the distributed computing academic and research community and the more recent work on distributed ledger technologies and blockchain.
+We described what are Byzantine failures and introduce the Byzantine general problem. We described the pBFT algorithm for practical Byzantine fault tolerance for systems with less than a third faulty nodes. And we briefly made some connections between Byzantine fault tolerant work from the distributed computing academic and research community and the more recent work on distributed ledger technologies and blockchain.

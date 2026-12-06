@@ -148,7 +148,7 @@ To leverage this infrastructure, mobile network operators are also partnering wi
 
 ![Lesson 17 slide 21: 5. Is Edge Computing New?](slides/lesson-17/page-21.png)
 
-That doesn't mean that the mobile networks are the only solution for the edge tier. A report called State of the Edge provides a taxonomy of the different types of edge locations and that includes the wireless or the cellular access points, aggregation points deeper in the network, but also an edge tier that's coupled with the devices themselves. For instance, a drone or a car or a camera can both be viewed as a device generating data but also they have sufficient compute resources to offer edge compute capabilities for certain classes of applications.
+That doesn't mean that the mobile networks are the only solution for the edge tier. A report called "State of the Edge" provides a taxonomy of the different types of edge locations and that includes the wireless or the cellular access points, aggregation points deeper in the network, but also an edge tier that's coupled with the devices themselves. For instance, a drone or a car or a camera can both be viewed as a device generating data but also they have sufficient compute resources to offer edge compute capabilities for certain classes of applications.
 
 These various edge tiers will require proper software stacks in order to be effectively used, managed, programmed, and there are a number of solutions that are emerging broadly in the technology landscape.
 
@@ -186,7 +186,7 @@ If we think about today's cloud and CDN infrastructure, there are ways to reach 
 
 ![Lesson 17 slide 25: 6. Edge Computing Drivers](slides/lesson-17/page-25.png)
 
-With respect to bandwidth as a driver, in a recent paper, The Emerging Landscape of Edge Computing, a group of researchers from Microsoft included a survey of the available data rates for different types of technologies in different countries. We observed that there is a large range of differences across both countries, across technologies, and with some exceptions, most of these exhibit an order of magnitude difference in the download versus upload capabilities.
+With respect to bandwidth as a driver, in a recent paper, "The Emerging Landscape of Edge Computing", a group of researchers from Microsoft included a survey of the available data rates for different types of technologies in different countries. We observed that there is a large range of differences across both countries, across technologies, and with some exceptions, most of these exhibit an order of magnitude difference in the download versus upload capabilities.
 
 And this is a problem since many of the use cases we mentioned have similar or even higher demand for uplink bandwidth.
 
@@ -202,11 +202,9 @@ A project from Microsoft Research called FarmBeats developed services for low-co
 
 ## 7. Distributed Edge Computing
 
-So what is so different about edge computing compared to what we have been doing so far when it comes to distributed computing?
+So what is so different about edge computing compared to what we have been doing so far when it comes to distributed computing? Can we not just take the same set of technologies used in data centers and just use them across the distributed resources at the edge?
 
 ![Lesson 17 slide 28: 7. Distributed Edge Computing](slides/lesson-17/page-28.png)
-
-Can we not just take the same set of technologies used in data centers and just use them across the distributed resources at the edge?
 
 A number of characteristics make the considerations of the edge environment different from the assumptions used when designing for clouds.
 
@@ -252,7 +250,7 @@ So let's look now at an example of how distributed computing concepts may need t
 
 For instance, consider edge services supporting IoT-based applications such as those in a home. Backend services deployed in the cloud interact with one or more gateways in the home, and these in turn interact with multiple smart devices, which provide updates from the environment that they sense, and they also present some interface to actuators that accept commands or messages to trigger some actions in the home.
 
-We'll look at some examples from the paper Transactuations, where transactions meet the physical world. It was presented at the USENIX annual technical conference in 2019.
+We'll look at some examples from the paper "Transactuations: Where Transactions Meet the Physical World". It was presented at the USENIX annual technical conference in 2019.
 
 ### 8.1. Intrusion Detection and Physical State
 
