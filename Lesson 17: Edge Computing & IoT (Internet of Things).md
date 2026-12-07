@@ -16,11 +16,7 @@ Let's first see what is edge computing.
 
 ![Lesson 17 slide 4: 2. Tiers in Computing](slides/lesson-17/page-04.png)
 
-### 2.1. Cloud Services and End-User Devices
-
 Traditionally, we have end-user applications and devices interact with services deployed in remote cloud data centers. This is true both for traditional client devices and their applications, such as smartphones, for various types of connected devices coming online as part of the emerging application tiers, such as visual analytics or connected or smart cities and transportation, or for new applications classes that are gaining popularity, such as AR and VR.
-
-### 2.2. Bandwidth and Latency Requirements
 
 These new types of applications are creating huge demand for bandwidth. For instance, video forms a large percentage of the Internet traffic and video-based traffic is on the rise as a combination of both high-definition video and new applications.
 
@@ -28,23 +24,17 @@ They also create demand for latency. Many of these application classes require l
 
 This is a combination of limitations related to physics, as in the speed of light, simply the cloud data centers are not guaranteed to always be close enough, and also the fact that the infrastructure and the energy that's required to move data to and from remote data centers is costly. It requires investments that may be prohibited for many scenarios.
 
-### 2.3. The Edge Tier
-
 ![Lesson 17 slide 5: 2. Tiers in Computing](slides/lesson-17/page-05.png)
 
 In response, a new tier of the infrastructure is emerging outside of data centers in the access regions of the network closer to end-users and devices. This can come in many shapes and forms.
 
 Microdata centers deployed in enterprise locations, such as in Starbucks or Chick-fil-A restaurants, deployed in vehicles, or even in some portable form factors.
 
-### 2.4. Low-Power Devices and IoT
-
 ![Lesson 17 slide 6: 2. Tiers in Computing](slides/lesson-17/page-06.png)
 
 Finally, there is another emerging tier based on very low-end and low-power devices. To encapsulate some basic sensing capabilities and connectivity that will allow them to generate data and send that data, and potentially also some small amount of on-device compute capabilities to perform certain classes of data processing, or to act as actuators so that certain actions can be triggered in the environment.
 
 Many of these do not have a reliable source of energy, and the programming applications around these devices, which are accessible only in some intermittent manner, presents new challenges beyond what we've experienced with traditional embedded computing systems.
-
-### 2.5. A New Computing Landscape
 
 ![Lesson 17 slide 7: 2. Tiers in Computing](slides/lesson-17/page-07.png)
 
@@ -68,8 +58,6 @@ Cisco, for instance, publishes frequently a report called the Virtual Network In
 
 This demand, in large part, is created by the emergence of new types of workloads, which demand more bandwidth, which demand better connectivity with better latency guarantees, or a combination of both.
 
-### 3.1. Changes in Connectivity Demand
-
 ![Lesson 17 slide 11: 3. Why Edge Computing?](slides/lesson-17/page-11.png)
 
 Also, providing connectivity requires capacity forecasting and planning to determine where and how much infrastructure should be deployed. The pandemic has shifted this almost overnight. This heat map of the Bay Area illustrates the change in connectivity demand in the Bay Area in March 2020, with the red area seeing decrease and the green area seeing increase in the demand for connectivity. You can notice that the increase is not in the traditional hot spots of the technology companies. Instead, it's more in areas where people live in residential areas.
@@ -86,15 +74,11 @@ How do we close this gap?
 
 ![Lesson 17 slide 13: 4. Closing the Latency/Bandwidth Gap](slides/lesson-17/page-13.png)
 
-### 4.1. New Network Technologies
-
 One way to do this is to rely on new technologies such as 5G and beyond. However, while technologies such as 5G offer promise, their deployment is costly. It will take years before they have meaningful penetration.
 
 If we take a look at these figures here, they point to the fact that today, even older technologies such as 2G and 3G have significant global presence. And even in developed countries such as the U.S., there is a major difference among the level of connectivity in terms of data speeds across different regions.
 
 So basically, we cannot just assume that we will roll out the new technology generation and address all the bandwidth and latency limitations that are arising today.
-
-### 4.2. Open-Source Infrastructure and Cost
 
 ![Lesson 17 slide 14: 4. Closing the Latency/Bandwidth Gap](slides/lesson-17/page-14.png)
 
@@ -104,7 +88,7 @@ There are a number of open-source efforts that provide hardware specifications, 
 
 Some of these efforts have roots in academic projects, such as a project presented at NSDI about an open-source network to address some connectivity gaps in certain regions in Southeast Asia, but many of them are backed by real commercial entities, big companies, both from the telecom space and also, in general, companies such as Facebook.
 
-### 4.3. Moving Computation to the Edge
+### 4.1. Moving Computation to the Edge
 
 ![Lesson 17 slide 15: 4. Closing the Latency/Bandwidth Gap](slides/lesson-17/page-15.png)
 
@@ -128,8 +112,6 @@ We have had different types of content delivery networks for a long time. The sa
 
 Now CDNs, as we know, are formed by servers deployed at different locations, many different locations, closer to the end-users with the goal of offering to end-users better connectivity with lower latency and in that manner also reducing the backhaul bandwidth demand on the Internet infrastructure. In that sense, this has a very similar goal to what we said edge computing is trying to solve.
 
-### 5.1. Comparing CDN and Mobile Infrastructure
-
 ![Lesson 17 slide 18: 5. Is Edge Computing New?](slides/lesson-17/page-18.png)
 
 However, if we look in more detail at the CDN solutions, we'll see that we're talking about deployments of infrastructure. It's something that's on the order of a few thousands of locations globally. In addition, this infrastructure is largely owned and operated by the CDN providers themselves.
@@ -143,8 +125,6 @@ This is a substantially larger distribution of these edge compute endpoints comp
 ![Lesson 17 slide 20: 5. Is Edge Computing New?](slides/lesson-17/page-20.png)
 
 To leverage this infrastructure, mobile network operators are also partnering with traditional cloud providers with the goal of transforming this new compute tier into the next cloud frontier.
-
-### 5.2. Different Types of Edge Locations
 
 ![Lesson 17 slide 21: 5. Is Edge Computing New?](slides/lesson-17/page-21.png)
 
@@ -168,7 +148,7 @@ A number of killer apps are emerging as potential drivers for MEC and they drive
 
 Interestingly, while 5G is both an enabler for MEC in many of these use cases, it is also a driver for MEC. Some of the processing and signaling requirements of 5G precisely rely on the presence of distributed compute further out at the edges of the network.
 
-### 6.1. Latency Requirements
+### 6.1. Latency and Bandwidth Constraints
 
 ![Lesson 17 slide 24: 6. Edge Computing Drivers](slides/lesson-17/page-24.png)
 
@@ -182,15 +162,13 @@ The point is that there are a number of important use cases which we see as driv
 
 If we think about today's cloud and CDN infrastructure, there are ways to reach these numbers over a wired infrastructure, but the combination of adding also a wireless hop in the end-to-end times necessitates support from a new infrastructure tier.
 
-### 6.2. Bandwidth Requirements
-
 ![Lesson 17 slide 25: 6. Edge Computing Drivers](slides/lesson-17/page-25.png)
 
 With respect to bandwidth as a driver, in a recent paper, "The Emerging Landscape of Edge Computing", a group of researchers from Microsoft included a survey of the available data rates for different types of technologies in different countries. We observed that there is a large range of differences across both countries, across technologies, and with some exceptions, most of these exhibit an order of magnitude difference in the download versus upload capabilities.
 
 And this is a problem since many of the use cases we mentioned have similar or even higher demand for uplink bandwidth.
 
-### 6.3. Examples of Edge Adoption
+### 6.2. Applications and Adoption
 
 ![Lesson 17 slide 26: 6. Edge Computing Drivers](slides/lesson-17/page-26.png)
 
@@ -208,13 +186,9 @@ So what is so different about edge computing compared to what we have been doing
 
 A number of characteristics make the considerations of the edge environment different from the assumptions used when designing for clouds.
 
-### 7.1. Scale and Geodistribution
-
 One difference are the scale and the geodistribution. As we pointed out, the scale and the geodistribution in the two environments are completely different. While data centers may have extremely large numbers of components, those are more tightly coupled.
 
 So if we take the same protocols that we use in data centers and deploy them at the edge, we may find out that they're very chatty. There are a lot of timeout messages, heartbeat messages, and these kinds of messages when they have to travel over long distances of our wide area networks, they may end up introducing overheads that will really obviate any of the benefits that we expect from the edge.
-
-### 7.2. Limited Elasticity
 
 Second, the edge is not elastic. Much of the data center systems are designed with assumptions that there are more nearby resources. In fact, there is almost an assumption that there are limitless amount of resources, at least when it comes to the compute and storage.
 
@@ -222,19 +196,13 @@ But the edge is not elastic. To meet the requirements we talked about, a service
 
 Because of this, solutions which trade resources for some potentially reduced service level will become much more important.
 
-### 7.3. Mobility, Churn, and Reliability
-
 Properties such as mobility, device churn, decreased reliability, those also differ in the two environments. Data center solutions are designed with fault tolerance in mind, and there is an assumption that nodes will fail or will be added dynamically. But the networks, the data center networks specifically today, are largely designed with fairly reliable and high-performance technologies, and that certainly is not the case for the edge.
 
 As a result, the degree of churn that exists when considering the types of devices at the edge and their mobility can be order of magnitude more significant than in data centers. And because of that, any of the data center fault tolerance solutions will end up exhibiting much more significant levels of overheads and may even end up getting rendered completely ineffective.
 
-### 7.4. Heterogeneity and Localized State
-
 There is also a much greater degree of heterogeneity in the types of devices that we see at the edge in their compute and communication capabilities. Many of the designs we discussed in this class make some assumptions about some symmetry existing among nodes when either server node can perform some functionality, but this cannot be applied in the edge settings.
 
 When it comes to edge computing, we will see that there is a greater degree of localization of certain types of properties, certain type of state at specific locations, whereas in a data center server infrastructure, you may find that the kinds of state and the kinds of processing actions that take place across different servers are much more homogeneous in a sense.
-
-### 7.5. Ownership and Security
 
 Also, when it comes to the edge infrastructure, it's much more common to expect that not all of the resources will be operated by a single provider, whereas in a data center that's largely not the case.
 
@@ -252,7 +220,7 @@ For instance, consider edge services supporting IoT-based applications such as t
 
 We'll look at some examples from the paper "Transactuations: Where Transactions Meet the Physical World". It was presented at the USENIX annual technical conference in 2019.
 
-### 8.1. Intrusion Detection and Physical State
+### 8.1. Physical State and Transaction Limitations
 
 ![Lesson 17 slide 31: 8. IoT and Distributed Transactions](slides/lesson-17/page-31.png)
 
@@ -262,13 +230,11 @@ If we program an application for this kind of environment, it may look like some
 
 Once the motion is detected, the alarm is triggered, and it makes sense to set the alarm state as triggered to avoid redundant actions.
 
-![Lesson 17 slide 32: 8. IoT and Distributed Transactions](slides/lesson-17/page-32.png)
-
 However, these two operations, alarm strobe that triggers the alarm and state alarm active, which sets the state of the alarm as activated, are two separate operations, and they involve separate variables or separate pieces of state. One writes some application level state regarding the state of the alarm, and the other one writes to some control register that will cause the alarm to rank.
 
-### 8.2. Limitations of Conventional Transactions
-
 For situations such as these in classical distributed systems, we would use transactions and redo or undo logs to ensure that we have consistent execution of these operations.
+
+![Lesson 17 slide 32: 8. IoT and Distributed Transactions](slides/lesson-17/page-32.png)
 
 Using redo or undo log doesn't make sense when we're talking about activations of the physical environment.
 
@@ -276,7 +242,7 @@ As a result, it's possible that the application level state is updated by the se
 
 And although we can conceive a way to program this particular intrusion detection application in a better way to avoid this particular situation, the paper gives a number of other examples which exhibit similar types of problems for which distributed transaction mechanisms as described in the earlier lessons just cannot help.
 
-### 8.3. Three Types of Dependencies
+### 8.2. Three Types of Dependencies
 
 ![Lesson 17 slide 34: 8. IoT and Distributed Transactions](slides/lesson-17/page-34.png)
 
@@ -300,15 +266,11 @@ Since distributed transactions cannot help, the authors in this paper propose a 
 
 Transactuations are a high-level abstraction and a programming model. The transaction is specified by some application logic, sensing policy, and an actuation policy.
 
-### 9.1. Sensing and Actuation Policies
-
 The sensing policy can be expressed in terms of the hard values that are required for some of the sensors that are specified in a sensor list. It also can include a time window that specifies the time when these values of these sensors should be read and when the action should take place.
 
 And it can also specify a policy that describes whether all the requirements should be met or just some of them or any one of them.
 
 The actuation policy expresses the dependencies among the updates to the application state and the actuation of the physical devices. And this policy will specify whether they're allowed when any or some or none of the device actuations have succeeded.
-
-### 9.2. Success, Failure, and Runtime Guarantees
 
 The programming model also assumes that programmers specify the desired behavior of transaction success or failure. So this is essentially what has to happen on commit or abort.
 
@@ -318,7 +280,7 @@ The result is that it becomes possible with a programming model like this to des
 
 Also, this type of system provides enough information so that one can schedule the different updates or can control actually when the different updates are performed and therefore avoid certain concurrency bugs.
 
-### 9.3. Sensing and Actuation Invariants
+### 9.1. Invariants and Runtime Enforcement
 
 ![Lesson 17 slide 40: 9. Transactuations](slides/lesson-17/page-40.png)
 
@@ -333,8 +295,6 @@ For instance, an example of this is a sensing policy that specifies that at leas
 It specifies that when a transactuation commits its application state updates, then it must be guaranteed that a sufficient percentage of the actuations have already succeeded as per the specified actuation policy. The actuation policy will specify what is that sufficient percentage, whether it's all or some or some other policy.
 
 For instance, one example of this is that the actuation policy can specify that at least one alarm should be successfully turned on before the internal alarm state can be set to reflect that the alarm has been raised.
-
-### 9.4. Execution and Commit
 
 ![Lesson 17 slide 41: 9. Transactuations](slides/lesson-17/page-41.png)
 
@@ -356,21 +316,17 @@ Then they ask what is the impact on performance of a failure-free execution? So 
 
 And then, of course, they want to verify that when there are failures with transactuations, the system can achieve correct behavior.
 
-### 10.1. Generality and Application Coverage
-
 Also, by picking these diverse types of IoT applications, the system in a way demonstrates that it can achieve generality that is sufficiently general.
 
 The applications that I've chosen cover a number of different use cases that fall into different categories, convenience, energy efficiency, safety, security.
 
 And so the claim is that because they're applicable to different types of applications, this transactuation concept is sufficiently general.
 
-### 10.2. Implementation Comparisons
+### 10.1. Programming Effort and Code Size
 
 ![Lesson 17 slide 44: 10. Evaluation of Transactuations](slides/lesson-17/page-44.png)
 
 For each application, they start with the original implementation of the application, and then they modify it to ensure that consistency is added, but this is done in more of an ad hoc manner manually. And then they actually re-implement the same application using the transactuation programming system and runtime that they built.
-
-### 10.3. Code Size Results
 
 The results show that transactuations provide for more compact implementation of the desired consistency policies.
 
@@ -378,7 +334,7 @@ In fact, in some cases, two to three times fewer lines of codes are required tha
 
 The code increase that's going to be observed when comparing the transactuation implementation to the original application is going to be very dependent on the kind of sensing policy and actuation policy that need to be enforced in order to meet the consistency guarantees.
 
-### 10.4. Runtime Overheads and Correctness
+### 10.2. Runtime Overheads and Correctness
 
 ![Lesson 17 slide 45: 10. Evaluation of Transactuations](slides/lesson-17/page-45.png)
 
